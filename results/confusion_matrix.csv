@@ -1,0 +1,9 @@
+,bicycle,bus,car,motorcycle,pedestrian,tricycle,truck,van
+bicycle,319,0,2,63,7,9,0,0
+bus,0,165,10,0,0,9,14,18
+car,3,0,1384,6,6,12,12,77
+motorcycle,72,0,8,655,47,18,0,0
+pedestrian,7,0,1,31,1156,4,0,1
+tricycle,8,2,16,51,5,293,19,6
+truck,0,5,49,1,5,58,264,18
+van,1,6,155,1,2,12,17,406

@@ -1,0 +1,9 @@
+cls,train,val
+bicycle,2500,400
+bus,1500,216
+car,12000,1500
+motorcycle,6000,800
+pedestrian,10000,1200
+tricycle,2500,400
+truck,3000,400
+van,5000,600

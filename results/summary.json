@@ -1,0 +1,17 @@
+{
+  "summary": {
+    "accuracy": 0.8415518491660624,
+    "macro_f1": 0.8056632927370819,
+    "min_class_recall": 0.66,
+    "cpu_ms_per_image_batched": 58.18054830208356,
+    "cpu_ms_per_image_single": 120.11126473958278,
+    "cpu_threads": 2
+  },
+  "passed": {
+    "accuracy": false,
+    "macro_f1": 1.0,
+    "min_class_recall": 1.0,
+    "cpu_time_batched": true,
+    "cpu_time_single_image": false
+  }
+}

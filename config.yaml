@@ -1,0 +1,43 @@
+# Settings for evaluation and the classification tool (training settings: configs/train_*.yaml).
+data:
+  root: data
+  train_dir: train
+  val_dir: val
+  hidden_dir: hidden_test
+  image_size: 128          # must match image_size in configs/train_*.yaml
+  batch_size: 128          # batch size for validation inference
+  num_workers: 2
+  mean: [0.485, 0.456, 0.406]   # ImageNet statistics
+  std: [0.229, 0.224, 0.225]
+
+# Final model = average of the members' class probabilities
+ensemble:
+  members:
+    - {name: convnext_tiny,    weights: models/convnext_tiny.pt}
+    - {name: efficientnet_b0,  weights: models/effnet_b0.pt}
+
+# trained one after another by `python run_all.py`
+train_configs:
+  - configs/train_convnext.yaml
+  - configs/train_effnet.yaml
+
+output:
+  results_dir: results
+  hidden_predictions: hidden_test_predictions.csv
+
+eval:
+  device: auto
+  size_bins: [32, 64]      # sqrt(width*height) in px: small < 32 <= medium < 64 <= large
+  top_confused_pairs: 6
+  examples_per_pair: 8
+  bench_images: 192
+  bench_warmup: 5
+  # acceptance criteria from the task (section 7)
+  min_accuracy: 0.85
+  min_macro_f1: 0.70
+  min_class_recall: 0.50
+  max_ms_per_image: 100
+
+inference:
+  batch_size: 32
+  num_threads: 2           # Colab has 2 CPU cores; timings in the report were measured with 2 threads

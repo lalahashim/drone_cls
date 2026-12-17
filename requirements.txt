@@ -1,0 +1,10 @@
+# Minimum versions. Before submitting, replace with the exact versions from your Colab run:
+#   pip freeze | grep -iE "^(torch|torchvision|numpy|pandas|scikit-learn|matplotlib|pillow|pyyaml)=="
+torch>=2.3
+torchvision>=0.18
+numpy
+pandas
+scikit-learn
+matplotlib
+pillow
+pyyaml
